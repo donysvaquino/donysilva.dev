@@ -55,10 +55,6 @@
     outline-offset:4px;
   }
 
-  @media (prefers-reduced-motion: reduce){
-    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
-  }
-
   /* ---------- utility ---------- */
   .eyebrow{
     font-family:var(--body);
@@ -473,10 +469,8 @@
   }
   .orbit-node:hover .tip{ opacity:1; transform:translateX(-50%) translateY(0); }
 
-  @media (prefers-reduced-motion: no-preference){
-    .orbit-ring.inner .orbit-node-holder{ animation:spinCW 46s linear infinite; }
-    .orbit-ring.outer .orbit-node-holder{ animation:spinCCW 70s linear infinite; }
-  }
+  .orbit-ring.inner .orbit-node-holder{ animation:spinCW 46s linear infinite; }
+  .orbit-ring.outer .orbit-node-holder{ animation:spinCCW 70s linear infinite; }
   .orbit-node-holder{
     position:absolute;
     inset:0;
@@ -1342,6 +1336,191 @@
     .field textarea{ min-height:4.8rem; }
   }
 </style>
+<style id="motion-enhancements">
+  /* Menu overlay: fixed layers preserve every existing layout position. */
+  header{ z-index:130; }
+  .menu-btn{
+    position:relative;
+    z-index:2;
+    overflow:hidden;
+    transition:background .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .menu-btn:hover,
+  .menu-btn.is-open{
+    background:rgba(255,255,255,.13);
+    border-color:rgba(255,255,255,.32);
+    box-shadow:0 8px 28px rgba(0,0,0,.24);
+  }
+  .menu-btn .bars span{
+    transform-origin:center;
+    transition:transform .48s cubic-bezier(.22,1,.36,1), opacity .22s ease, width .35s ease;
+  }
+  .menu-btn.is-open .bars span:nth-child(1){ transform:translateY(4px) rotate(45deg); }
+  .menu-btn.is-open .bars span:nth-child(2){ opacity:0; transform:scaleX(0); }
+  .menu-btn.is-open .bars span:nth-child(3){ transform:translateY(-4px) rotate(-45deg); }
+  .menu-btn.is-open .bars{ background:rgba(255,255,255,.14); }
+
+  .menu-scrim{
+    position:fixed;
+    inset:0;
+    z-index:110;
+    border:0;
+    padding:0;
+    background:rgba(0,0,0,.38);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .55s ease, visibility 0s linear .55s;
+  }
+  .menu-scrim.is-open{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transition-delay:0s;
+  }
+  .side-menu{
+    position:fixed;
+    top:0;
+    right:0;
+    z-index:120;
+    width:60vw;
+    height:100vh;
+    height:100dvh;
+    background:#0d0d0d;
+    box-shadow:-28px 0 70px rgba(0,0,0,.34);
+    transform:translate3d(100%,0,0);
+    visibility:hidden;
+    will-change:transform;
+    transition:transform .72s cubic-bezier(.76,0,.24,1), visibility 0s linear .72s;
+  }
+  .side-menu.is-open{
+    transform:translate3d(0,0,0);
+    visibility:visible;
+    transition-delay:0s;
+  }
+
+  /* Orbit: rotation and hover scaling run on separate layers. */
+  .orbit-node-holder .orbit-node,
+  .orbit-ring.outer .orbit-node-holder .orbit-node{ animation:none; }
+  .orbit-node{
+    background:transparent;
+    color:inherit;
+    box-shadow:none;
+  }
+  .orbit-node:hover{
+    transform:translate(-50%,-50%) !important;
+    box-shadow:none;
+  }
+  .orbit-node-orient,
+  .orbit-node-face{
+    display:flex;
+    width:100%;
+    height:100%;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+  }
+  .orbit-node-orient{ will-change:transform; }
+  .orbit-node-face{
+    position:relative;
+    background:#eceeef;
+    color:#111;
+    box-shadow:0 5px 18px rgba(0,0,0,.18);
+    transition:transform .42s cubic-bezier(.22,1,.36,1), box-shadow .42s ease, background .35s ease;
+  }
+  .orbit-node:hover .orbit-node-face,
+  .orbit-node:focus-visible .orbit-node-face{
+    transform:scale(1.16);
+    background:#fff;
+    box-shadow:0 12px 32px rgba(255,255,255,.24);
+  }
+  .orbit-core{ animation:coreBreath 4.8s ease-in-out infinite; }
+  .reveal:not(.is-visible) .orbit-node-holder,
+  .reveal:not(.is-visible) .orbit-node-orient{ animation-play-state:paused !important; }
+  .orbit-ring.inner .orbit-node-holder{ animation:spinCW 38s linear infinite; }
+  .orbit-ring.outer .orbit-node-holder{ animation:spinCCW 62s linear infinite; }
+  .orbit-ring.inner .orbit-node-orient{ animation:orbitFaceCW 38s linear infinite; }
+  .orbit-ring.outer .orbit-node-orient{ animation:orbitFaceCCW 62s linear infinite; }
+  @keyframes orbitFaceCW{ to{ transform:rotate(-360deg); } }
+  @keyframes orbitFaceCCW{ to{ transform:rotate(360deg); } }
+  @keyframes coreBreath{
+    0%,100%{ box-shadow:inset 0 0 0 1px rgba(255,255,255,.08), 0 0 0 rgba(255,255,255,0); }
+    50%{ box-shadow:inset 0 0 0 1px rgba(255,255,255,.16), 0 0 34px rgba(255,255,255,.08); }
+  }
+
+  /* Service items open with the same motion on hover, keyboard and tap. */
+  .need-row{
+    cursor:pointer;
+    transition:background .45s ease, border-color .45s ease;
+  }
+  .need-copy{ transition:opacity .4s ease .08s, transform .55s cubic-bezier(.22,1,.36,1); }
+  .need-row:not(:hover):not(:focus-visible):not(.is-open) .need-copy{
+    opacity:0;
+    transform:translateY(-.35rem);
+  }
+  .need-row.is-open .need-copy-reveal{
+    grid-template-rows:1fr;
+    opacity:1;
+    transform:translateY(0);
+  }
+  .need-row.is-open .need-title{
+    font-weight:600;
+    transform:translateX(.7rem);
+    letter-spacing:-.035em;
+  }
+  .need-list:has(.need-row:hover) .need-row.is-open:not(:hover) .need-copy-reveal,
+  .need-list:has(.need-row:focus-visible) .need-row.is-open:not(:focus-visible) .need-copy-reveal{
+    grid-template-rows:0fr;
+    opacity:0;
+    transform:translateY(-.55rem);
+  }
+  .need-list:has(.need-row:hover) .need-row.is-open:not(:hover) .need-title,
+  .need-list:has(.need-row:focus-visible) .need-row.is-open:not(:focus-visible) .need-title{
+    font-weight:300;
+    transform:none;
+    letter-spacing:-.025em;
+  }
+
+  /* Focused form labels animate letter by letter without affecting geometry. */
+  .field label{ transition:color .3s ease; }
+  .label-letter{
+    display:inline-block;
+    transform-origin:center bottom;
+    will-change:transform, opacity;
+  }
+  .field:focus-within label{ color:#fff; }
+  .field.is-active .label-letter{
+    animation:labelWave .52s cubic-bezier(.22,1,.36,1) both;
+    animation-delay:calc(var(--letter-index) * 28ms);
+  }
+  .field input,
+  .field textarea{ transition:border-color .35s ease, box-shadow .35s ease; }
+  .field input:focus,
+  .field textarea:focus{ box-shadow:0 10px 18px -18px rgba(255,255,255,.9); }
+  @keyframes labelWave{
+    0%{ opacity:.45; transform:translateY(0) rotateX(0); }
+    45%{ opacity:1; transform:translateY(-.28rem) rotateX(24deg); }
+    100%{ opacity:1; transform:translateY(0) rotateX(0); }
+  }
+
+  /* Primary actions and quiet list hovers. */
+  .talk-btn{
+    position:relative;
+    overflow:hidden;
+    transition:transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease;
+  }
+  .talk-btn:hover{ transform:translateY(-3px) scale(1.025); box-shadow:0 14px 34px rgba(255,255,255,.2); }
+  .talk-btn:hover .arrow-circle svg,
+  .talk-btn:focus-visible .arrow-circle svg{ transform:translateX(.12rem) rotate(45deg) scale(1.12); }
+  .btn-primary:active{ transform:translateY(0) scale(.98); }
+  .edu-row{ transition:background .35s ease, border-color .35s ease; }
+  .edu-row:hover{ background:linear-gradient(90deg,rgba(255,255,255,.035),transparent 70%); border-color:rgba(255,255,255,.28); }
+  .edu-title,
+  .edu-date{ transition:color .3s ease, letter-spacing .4s ease; }
+  .edu-row:hover .edu-title,
+  .edu-row:hover .edu-date{ color:#fff; letter-spacing:.025em; }
+
+</style>
 </head>
 <body>
 
@@ -1351,12 +1530,15 @@
       Dony Silva
       <span class="status-pill"><span class="status-dot"></span>Available</span>
     </div>
-    <button class="menu-btn" type="button" aria-label="Abrir menu">
-      Menu
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-controls="sideMenu" aria-expanded="false">
+      <span class="menu-label">Menu</span>
       <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </div>
 </header>
+
+<button class="menu-scrim" type="button" tabindex="-1" aria-label="Fechar menu"></button>
+<aside class="side-menu" id="sideMenu" aria-hidden="true"></aside>
 
 <main>
 
@@ -1383,7 +1565,7 @@
           <p class="stat-desc">Hey are looking for an website to build your digital presence</p>
         </div>
         <div class="hero-cta-col">
-          <button class="btn-primary" type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          <button class="btn-primary talk-btn" type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
             <span class="arrow-circle">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </span>
@@ -1637,7 +1819,7 @@
       node.style.transform = 'translate(-50%,-50%)';
       node.setAttribute('tabindex','0');
       node.setAttribute('aria-label', skill.name);
-      node.innerHTML = '<span aria-hidden="true">' + skill.icon + '</span><span class="tip">' + skill.name + '</span>';
+      node.innerHTML = '<span class="orbit-node-orient"><span class="orbit-node-face"><span aria-hidden="true">' + skill.icon + '</span><span class="tip">' + skill.name + '</span></span></span>';
       holder.appendChild(node);
     });
   }
@@ -1660,6 +1842,79 @@
   } else {
     revealEls.forEach(function(el){ el.classList.add('is-visible'); });
   }
+
+  // ---------- empty side menu ----------
+  var menuButton = document.querySelector('.menu-btn');
+  var sideMenu = document.getElementById('sideMenu');
+  var menuScrim = document.querySelector('.menu-scrim');
+
+  function setMenu(open){
+    menuButton.classList.toggle('is-open', open);
+    sideMenu.classList.toggle('is-open', open);
+    menuScrim.classList.toggle('is-open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    sideMenu.setAttribute('aria-hidden', String(!open));
+  }
+
+  menuButton.addEventListener('click', function(){
+    setMenu(!menuButton.classList.contains('is-open'));
+  });
+  menuScrim.addEventListener('click', function(){ setMenu(false); });
+  document.addEventListener('keydown', function(event){
+    if(event.key === 'Escape' && menuButton.classList.contains('is-open')){
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+
+  // ---------- service item disclosure ----------
+  var needRows = Array.prototype.slice.call(document.querySelectorAll('.need-row'));
+  function openNeedRow(activeRow){
+    needRows.forEach(function(row){
+      var isActive = row === activeRow;
+      row.classList.toggle('is-open', isActive);
+      row.setAttribute('aria-expanded', String(isActive));
+    });
+  }
+  if(needRows.length){ openNeedRow(needRows[0]); }
+  needRows.forEach(function(row){
+    row.setAttribute('role','button');
+    row.addEventListener('click', function(){ openNeedRow(row); });
+    row.addEventListener('keydown', function(event){
+      if(event.key === 'Enter' || event.key === ' '){
+        event.preventDefault();
+        openNeedRow(row);
+      }
+    });
+  });
+
+  // ---------- staggered form-label letters ----------
+  document.querySelectorAll('.field label').forEach(function(label){
+    var text = label.textContent;
+    label.textContent = '';
+    Array.from(text).forEach(function(character, index){
+      var letter = document.createElement('span');
+      letter.className = 'label-letter';
+      letter.style.setProperty('--letter-index', index);
+      letter.textContent = character === ' ' ? '\u00a0' : character;
+      label.appendChild(letter);
+    });
+  });
+
+  function animateField(control){
+    var field = control.closest('.field');
+    if(!field) return;
+    field.classList.remove('is-active');
+    void field.offsetWidth;
+    field.classList.add('is-active');
+  }
+  document.querySelectorAll('.field input, .field textarea').forEach(function(control){
+    control.addEventListener('focus', function(){ animateField(control); });
+    control.addEventListener('pointerdown', function(){
+      if(document.activeElement === control) animateField(control);
+    });
+  });
 
   // ---------- contact form (no backend — demo only) ----------
   var form = document.getElementById('contactForm');
