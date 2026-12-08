@@ -1882,6 +1882,31 @@
     .proj-body, .proj-body-inner, .proj-row::before, .menu-list a{ transition-duration:.01s !important; transition-delay:0s !important; }
   }
 
+  /* ilustração conceitual: telão + painel de controle */
+  .art-signage{ flex-direction:row; gap:5%; align-items:stretch; padding:6%; }
+  .sig-screen{
+    flex:1.5;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:.55rem;
+    padding:7% 8%;
+    background:linear-gradient(160deg, #1d1d1d, #111);
+    border:1px solid rgba(255,255,255,.14);
+    border-top:2px solid var(--accent);
+  }
+  .sig-tag{ font-size:.55rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+  .sig-screen u, .sig-panel u{
+    display:block; width:var(--w,50%); height:.4rem; border-radius:99px;
+    background:rgba(255,255,255,.28); text-decoration:none;
+  }
+  .sig-screen strong{ margin-top:.3rem; font-size:clamp(1.3rem, 3.2vw, 2.1rem); font-weight:500; color:#fff; letter-spacing:-.02em; }
+  .sig-panel{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:.9rem; }
+  .sig-panel p{ margin:0; display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding-bottom:.55rem; border-bottom:1px solid var(--grey-line); }
+  .sig-panel i{ position:relative; flex:none; width:1.5rem; height:.8rem; border-radius:99px; background:#333; }
+  .sig-panel i::after{ content:''; position:absolute; top:.1rem; left:.1rem; width:.6rem; height:.6rem; border-radius:50%; background:#888; transition:transform .3s ease; }
+  .sig-panel i.on{ background:var(--accent); }
+  .sig-panel i.on::after{ background:#fff; transform:translateX(.7rem); }
 </style>
 </head>
 <body>
@@ -2086,60 +2111,8 @@
         </div>
       </li>
       <li class="proj-row">
-        <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-nutricionista">
-          <span class="proj-num">02</span>
-          <span class="proj-name">Nutricionista Danielle</span>
-          <span class="proj-kind">Landing page</span>
-          <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </button>
-        <div class="proj-body" id="proj-nutricionista" role="region" aria-label="Nutricionista Danielle">
-          <div class="proj-clip">
-            <div class="proj-body-inner">
-              <div class="proj-info">
-                <span class="proj-kind-inline">Landing page</span>
-                <p class="proj-desc">Site de divulgação para uma nutricionista: apresenta a profissional, os locais de atendimento, depoimentos e dicas, com agendamento de consulta direto pelo WhatsApp.</p>
-                <ul class="proj-tags" aria-label="Tecnologias"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
-                <div class="proj-links"><a class="btn-primary proj-btn" href="https://nutricionista-danielle.vercel.app" target="_blank" rel="noopener">Ver online <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a><a class="btn-primary proj-btn" data-repo="nutricionista" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
-              </div>
-              <figure class="proj-shot">
-              <div class="proj-frame">
-                <div class="proj-frame-bar"><i></i><i></i><i></i><span>nutricionista-danielle.vercel.app</span></div>
-                <img src="assets/projects/nutricionista.jpg" alt="Página inicial do site da nutricionista Danielle" loading="lazy" width="1200" height="750">
-              </div>
-            </figure>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="proj-row">
-        <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-bear-burger">
-          <span class="proj-num">03</span>
-          <span class="proj-name">The Bear Burger</span>
-          <span class="proj-kind">Landing page + cardápio</span>
-          <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </button>
-        <div class="proj-body" id="proj-bear-burger" role="region" aria-label="The Bear Burger">
-          <div class="proj-clip">
-            <div class="proj-body-inner">
-              <div class="proj-info">
-                <span class="proj-kind-inline">Landing page + cardápio</span>
-                <p class="proj-desc">Landing page para uma hamburgueria de São Paulo, com cardápio, carrinho de pedido, como chegar e pedido via WhatsApp.</p>
-                <ul class="proj-tags" aria-label="Tecnologias"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
-                <div class="proj-links"><a class="btn-primary proj-btn" href="https://site-bear-burger.vercel.app" target="_blank" rel="noopener">Ver online <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a><a class="btn-primary proj-btn" data-repo="bear-burger" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
-              </div>
-              <figure class="proj-shot">
-              <div class="proj-frame">
-                <div class="proj-frame-bar"><i></i><i></i><i></i><span>site-bear-burger.vercel.app</span></div>
-                <img src="assets/projects/bear-burger.jpg" alt="Página inicial do site The Bear Burger" loading="lazy" width="1200" height="750">
-              </div>
-            </figure>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="proj-row">
         <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-schoolify">
-          <span class="proj-num">04</span>
+          <span class="proj-num">02</span>
           <span class="proj-name">Schoolify</span>
           <span class="proj-kind">Plataforma de avaliações</span>
           <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
@@ -2151,7 +2124,7 @@
                 <span class="proj-kind-inline">Plataforma de avaliações</span>
                 <p class="proj-desc">Sistema escolar para aplicar provas online. O professor cria avaliações e cadastra alunos; o aluno responde com tempo limitado e recebe correção automática, com bloqueio de segunda tentativa e registro de eventos suspeitos.</p>
                 <ul class="proj-tags" aria-label="Tecnologias"><li>React</li><li>Vite</li><li>PHP</li><li>MySQL</li></ul>
-                <div class="proj-links"><a class="btn-primary proj-btn" href="https://schoolify.infinityfreeapp.com/" target="_blank" rel="noopener">Ver online <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a><a class="btn-primary proj-btn" data-repo="schoolify" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
+                <div class="proj-links"><a class="btn-primary proj-btn" href="https://schoolify.infinityfreeapp.com/" target="_blank" rel="noopener">Ver online <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
               </div>
               <figure class="proj-shot">
               <div class="proj-frame">
@@ -2164,53 +2137,36 @@
         </div>
       </li>
       <li class="proj-row">
-        <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-kitab">
-          <span class="proj-num">05</span>
-          <span class="proj-name">Kitab</span>
-          <span class="proj-kind">Sistema de livraria</span>
+        <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-paineis">
+          <span class="proj-num">03</span>
+          <span class="proj-name">Painel de Banners</span>
+          <span class="proj-kind">Sinalização digital</span>
           <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
-        <div class="proj-body" id="proj-kitab" role="region" aria-label="Kitab">
+        <div class="proj-body" id="proj-paineis" role="region" aria-label="Painel de Banners">
           <div class="proj-clip">
             <div class="proj-body-inner">
               <div class="proj-info">
-                <span class="proj-kind-inline">Sistema de livraria</span>
-                <p class="proj-desc">Livraria com reserva online e retirada na loja: o cliente monta a seleção de livros e reserva sem pagar nada, retirando com um código. Do outro lado, um painel para a equipe controlar estoque, empréstimos com multa por atraso e o caixa de reservas.</p>
-                <ul class="proj-tags" aria-label="Tecnologias"><li>PHP 8</li><li>React</li><li>Vite</li><li>MySQL</li></ul>
-                <div class="proj-links"><a class="btn-primary proj-btn" data-repo="kitab" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
+                <span class="proj-kind-inline">Sinalização digital</span>
+                <p class="proj-desc">Sistema para controlar o que passa nos telões de padarias e lojas. Em vez de só rodar vídeos, o dono gerencia os banners exibidos e pode alterar até os preços mostrados na tela da frente da loja, sem depender de ninguém. Feito em React com banco de dados no Firebase. O sistema está pronto; só ainda não foi posto em uso por falta do hardware físico.</p>
+                <ul class="proj-tags" aria-label="Tecnologias"><li>React</li><li>Firebase</li></ul>
+                <div class="proj-links"></div>
               </div>
               <figure class="proj-shot">
               <div class="proj-frame">
-                <div class="proj-frame-bar"><i></i><i></i><i></i><span>kitab / loja</span></div>
-                <img src="assets/projects/kitab.jpg" alt="Página inicial da loja Kitab" loading="lazy" width="1200" height="750">
-              </div>
-            </figure>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="proj-row">
-        <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-estoque">
-          <span class="proj-num">06</span>
-          <span class="proj-name">Controle de Estoque</span>
-          <span class="proj-kind">Sistema para instituições</span>
-          <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </button>
-        <div class="proj-body" id="proj-estoque" role="region" aria-label="Controle de Estoque">
-          <div class="proj-clip">
-            <div class="proj-body-inner">
-              <div class="proj-info">
-                <span class="proj-kind-inline">Sistema para instituições</span>
-                <p class="proj-desc">Sistema de controle de estoque de cestas básicas voltado para igrejas e instituições de assistência social, feito para praticar Express.js e MongoDB com arquitetura MVC.</p>
-                <ul class="proj-tags" aria-label="Tecnologias"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>EJS</li></ul>
-                <div class="proj-links"><a class="btn-primary proj-btn" data-repo="estoque" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
-              </div>
-              <figure class="proj-shot">
-              <div class="proj-frame">
-                <div class="proj-frame-bar"><i></i><i></i><i></i><span>localhost:3000</span></div>
-                <div class="proj-art" role="img" aria-label="Ilustração de uma tela de controle de estoque: indicadores no topo e lista de itens">
-                  <div class="art-cards"><b><u style="--w:62%"></u></b><b><u style="--w:38%"></u></b><b><u style="--w:80%"></u></b></div>
-                  <div class="art-list"><p><s></s><u style="--w:46%"></u><em>Em estoque</em></p><p><s></s><u style="--w:58%"></u><em>Baixo</em></p><p><s></s><u style="--w:34%"></u><em>Em estoque</em></p><p><s></s><u style="--w:52%"></u><em>Crítico</em></p></div>
+                <div class="proj-frame-bar"><i></i><i></i><i></i><span>ilustração conceitual</span></div>
+                <div class="proj-art art-signage" role="img" aria-label="Ilustração conceitual: um telão exibindo um banner de promoção ao lado do painel de controle com os banners e preços">
+                  <div class="sig-screen">
+                    <span class="sig-tag">Promoção do dia</span>
+                    <u style="--w:72%"></u><u style="--w:48%"></u>
+                    <strong>R$ 9,90</strong>
+                  </div>
+                  <div class="sig-panel">
+                    <p><u style="--w:70%"></u><i class="on"></i></p>
+                    <p><u style="--w:52%"></u><i class="on"></i></p>
+                    <p><u style="--w:64%"></u><i></i></p>
+                    <p><u style="--w:40%"></u><i class="on"></i></p>
+                  </div>
                 </div>
               </div>
             </figure>
@@ -2286,12 +2242,7 @@ window.PORTFOLIO_CONFIG = {
   linkedin:  'https://www.linkedin.com/in/donyaquino',
   instagram: 'https://instagram.com/donyaquino',
   repos: {         // link do repositório de cada projeto (vazio = botão escondido)
-    oio:           'https://github.com/donysvaquino/oio',
-    nutricionista: 'https://github.com/donysvaquino/nutricionista-danielle',
-    'bear-burger': 'https://github.com/donysvaquino/site-bear-burger',
-    schoolify:     '',
-    kitab:         '',
-    estoque:       'https://github.com/donysvaquino/controle-de-estoque-de-cestas-basicas'
+    oio: 'https://github.com/donysvaquino/oio'
   }
 };
 </script>
