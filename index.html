@@ -3,8 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dony Silva — Full-Stack Developer</title>
-<meta name="description" content="Dony Silva, Full-Stack Developer. Portfólio pessoal.">
+<title>Dony Silva — Desenvolvedor Full-Stack</title>
+<meta name="description" content="Dony Silva, desenvolvedor full-stack. Sites, dashboards, sistemas e identidade visual sob medida.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Dony Silva — Desenvolvedor Full-Stack">
+<meta property="og:description" content="Sites, dashboards, sistemas e identidade visual sob medida.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -1521,6 +1528,361 @@
   .edu-row:hover .edu-date{ color:#fff; letter-spacing:.025em; }
 
 </style>
+<style id="portfolio-pt-menu-projects">
+  [hidden]{ display:none !important; }
+
+  /* ================= Menu lateral ================= */
+  body.menu-open{ overflow:hidden; }
+  body.menu-open .menu-btn{ opacity:0; pointer-events:none; }
+  .side-menu{
+    width:min(100vw, 560px);
+    background:#101010;
+    display:flex;
+    flex-direction:column;
+  }
+  .menu-close{
+    position:absolute;
+    top:.85rem;
+    right:1.1rem;
+    width:2.4rem;
+    height:2.4rem;
+    display:grid;
+    place-items:center;
+    background:none;
+    border:0;
+    color:#fff;
+    cursor:pointer;
+    border-radius:50%;
+    transition:background .3s ease, transform .5s cubic-bezier(.22,1,.36,1);
+  }
+  .menu-close svg{ width:15px; height:15px; }
+  .menu-close:hover{ background:rgba(255,255,255,.1); transform:rotate(90deg); }
+  .menu-nav{ margin-top:4rem; }
+  .menu-list{ list-style:none; margin:0; padding:0; }
+  .menu-list li{ border-bottom:1px solid rgba(255,255,255,.14); }
+  .menu-list li:last-child{ border-bottom:0; }
+  .menu-list a{
+    display:block;
+    padding:.72rem 1.6rem .66rem;
+    font-family:var(--display);
+    font-size:clamp(1.5rem, 4.6vw, 1.85rem);
+    font-weight:500;
+    line-height:1.15;
+    letter-spacing:.015em;
+    text-transform:uppercase;
+    color:#fff;
+    opacity:0;
+    transform:translateX(-14px);
+    transition:opacity .2s ease, transform .2s ease, background-color .25s ease, color .25s ease, padding-left .35s cubic-bezier(.22,1,.36,1);
+  }
+  .side-menu.is-open .menu-list a{
+    opacity:1;
+    transform:none;
+    transition:
+      opacity .5s ease calc(var(--i, 0) * 60ms + 260ms),
+      transform .7s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 60ms + 260ms),
+      background-color .25s ease 0s, color .25s ease 0s, padding-left .35s cubic-bezier(.22,1,.36,1) 0s;
+  }
+  .menu-list li:nth-child(1) a{ --i:0; }
+  .menu-list li:nth-child(2) a{ --i:1; }
+  .menu-list li:nth-child(3) a{ --i:2; }
+  .menu-list li:nth-child(4) a{ --i:3; }
+  .menu-list li:nth-child(5) a{ --i:4; }
+  .menu-list li:nth-child(6) a{ --i:5; }
+  .menu-list a:hover,
+  .menu-list a:focus-visible,
+  .menu-list a.is-current{ background:#fff; color:#000; }
+  .menu-list a:hover{ padding-left:2rem; }
+  .menu-list a:focus-visible{ outline:2px solid var(--accent); outline-offset:-4px; }
+  @media (max-width:560px){
+    body.menu-open header .brand{ opacity:0; }
+  }
+
+  /* ================= Órbita de skills ================= */
+  .orbit-node-face img{
+    width:54%;
+    height:54%;
+    object-fit:contain;
+    pointer-events:none;
+    user-select:none;
+    -webkit-user-drag:none;
+  }
+
+  /* o anel interno é menor: os nós precisam de largura proporcional para igualar o externo */
+  .orbit-ring.inner .orbit-node{ width:27%; }
+  @media (max-width:760px){ .orbit-ring.inner .orbit-node{ width:30%; } }
+
+  /* ================= Contato ================= */
+  .contact-mail{
+    color:#fff;
+    border-bottom:1px solid rgba(255,255,255,.4);
+    transition:border-color .3s ease;
+    overflow-wrap:anywhere;
+  }
+  .contact-mail:hover{ border-color:#fff; }
+
+  /* ================= Meus Projetos =================
+     Identidade: índice editorial. Cada projeto é uma linha numerada
+     com o nome em escala grande; ao abrir, uma fina linha dourada
+     (o mesmo acento das estatísticas do hero) risca o topo, o painel
+     cinza ancora a linha e a pré-visualização ganha um painel
+     deslocado atrás, repetindo a composição dos títulos do site. */
+  #projects{ padding-bottom:7rem; }
+  .proj-intro{
+    max-width:34rem;
+    margin:1.5rem 0 0 7%;
+    color:#8a8a8a;
+    font-size:.95rem;
+    font-weight:200;
+    line-height:1.6;
+  }
+  .proj-list{
+    list-style:none;
+    margin:3.5rem 0 0;
+    padding:0;
+    border-top:1px solid var(--grey-line);
+  }
+  .proj-row{
+    position:relative;
+    border-bottom:1px solid var(--grey-line);
+    transition:background-color .5s ease;
+  }
+  .proj-row::before{
+    content:'';
+    position:absolute;
+    left:0; top:-1px;
+    width:0; height:1px;
+    background:var(--accent);
+    transition:width .8s cubic-bezier(.22,1,.36,1);
+  }
+  .proj-row.is-open{ background:linear-gradient(90deg, var(--panel-1), rgba(21,21,21,0) 88%); }
+  .proj-row.is-open::before{ width:100%; }
+
+  .proj-head{
+    appearance:none;
+    -webkit-appearance:none;
+    width:100%;
+    display:grid;
+    grid-template-columns:4.25rem minmax(0,1fr) auto 2.8rem;
+    align-items:center;
+    gap:1rem;
+    padding:1.6rem 1.25rem;
+    background:none;
+    border:0;
+    color:inherit;
+    font:inherit;
+    text-align:left;
+    cursor:pointer;
+  }
+  .proj-head:focus-visible{ outline:2px solid #fff; outline-offset:-2px; }
+  .proj-num{
+    font-size:.78rem;
+    font-weight:500;
+    letter-spacing:.18em;
+    color:var(--grey-2);
+    transition:color .4s ease;
+  }
+  .proj-name{
+    font-family:var(--display);
+    font-size:clamp(2.1rem, 5.2vw, 4.4rem);
+    font-weight:400;
+    line-height:1.05;
+    letter-spacing:-.02em;
+    color:var(--grey-2);
+    transition:color .4s ease, transform .6s cubic-bezier(.22,1,.36,1);
+    overflow-wrap:anywhere;
+  }
+  .proj-kind{
+    font-size:.68rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--grey-1);
+    text-align:right;
+  }
+  .proj-toggle{
+    width:2.8rem;
+    height:2.8rem;
+    border-radius:50%;
+    border:1px solid var(--grey-line);
+    display:grid;
+    place-items:center;
+    color:#fff;
+    transition:transform .6s cubic-bezier(.22,1,.36,1), background-color .4s ease, color .4s ease, border-color .4s ease;
+  }
+  .proj-toggle svg{ width:15px; height:15px; }
+  .proj-row:hover .proj-name,
+  .proj-row.is-open .proj-name{ color:#fff; }
+  .proj-row:hover .proj-name{ transform:translateX(.6rem); }
+  .proj-row:hover .proj-toggle{ border-color:rgba(255,255,255,.5); }
+  .proj-row.is-open .proj-num{ color:var(--accent); }
+  .proj-row.is-open .proj-toggle{ transform:rotate(45deg); background:#fff; color:#000; border-color:#fff; }
+
+  .proj-body{
+    display:grid;
+    grid-template-rows:0fr;
+    visibility:hidden;
+    transition:grid-template-rows .8s cubic-bezier(.22,1,.36,1), visibility 0s linear .8s;
+  }
+  .proj-row.is-open .proj-body{
+    grid-template-rows:1fr;
+    visibility:visible;
+    transition-delay:0s;
+  }
+  .proj-clip{ min-height:0; overflow:hidden; }
+  .proj-body-inner{
+    display:grid;
+    grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+    gap:3.5rem;
+    padding:.5rem 2.6rem 3rem 5.25rem;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .35s ease, transform .5s ease;
+  }
+  .proj-row.is-open .proj-body-inner{
+    opacity:1;
+    transform:none;
+    transition:opacity .7s ease .2s, transform .8s cubic-bezier(.22,1,.36,1) .2s;
+  }
+  .proj-info{ display:flex; flex-direction:column; align-items:flex-start; gap:1.4rem; }
+  .proj-kind-inline{ display:none; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--grey-1); }
+  .proj-desc{
+    margin:0;
+    font-size:.98rem;
+    font-weight:300;
+    line-height:1.7;
+    color:#b4b4b4;
+  }
+  .proj-tags{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; }
+  .proj-tags li{
+    padding:.38rem .8rem;
+    border:1px solid var(--grey-line);
+    border-radius:999px;
+    font-size:.68rem;
+    font-weight:500;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#d6d6d6;
+  }
+  .proj-links{ display:flex; flex-wrap:wrap; gap:.75rem; margin-top:.4rem; }
+  .proj-btn:hover .arrow-circle svg{ transform:translateX(.12rem) rotate(45deg); }
+  .proj-btn .arrow-circle svg{ transition:transform .4s cubic-bezier(.22,1,.36,1); }
+
+  .proj-shot{ position:relative; margin:0; align-self:start; }
+  .proj-shot::before{
+    content:'';
+    position:absolute;
+    inset:1.1rem -1.1rem -1.1rem 1.1rem;
+    background:var(--panel-3);
+    z-index:0;
+  }
+  .proj-frame{
+    position:relative;
+    z-index:1;
+    background:#0b0b0b;
+    border:1px solid rgba(255,255,255,.12);
+    overflow:hidden;
+  }
+  .proj-frame-bar{
+    display:flex;
+    align-items:center;
+    gap:.35rem;
+    padding:.6rem .85rem;
+    border-bottom:1px solid var(--grey-line);
+    background:#121212;
+  }
+  .proj-frame-bar i{ width:7px; height:7px; border-radius:50%; background:#3a3a3a; }
+  .proj-frame-bar span{
+    margin-left:.6rem;
+    font-size:.62rem;
+    letter-spacing:.1em;
+    color:var(--grey-2);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .proj-frame img{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:16/10;
+    object-fit:cover;
+    object-position:top;
+    transition:transform 1.2s cubic-bezier(.22,1,.36,1);
+  }
+  .proj-shot:hover .proj-frame img{ transform:scale(1.035); }
+
+  /* ilustração do Prospecta (sem captura de tela por conter dados de clientes) */
+  .proj-art{
+    aspect-ratio:16/10;
+    padding:7% 6%;
+    display:flex;
+    flex-direction:column;
+    gap:7%;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(201,138,62,.12), transparent 60%),
+      #0d0d0d;
+  }
+  .art-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:4%; }
+  .art-cards b{
+    display:block;
+    height:3.4rem;
+    padding:.7rem .8rem;
+    background:var(--panel-3);
+    border-top:1px solid var(--accent);
+  }
+  .art-cards u, .art-list u{
+    display:block;
+    width:var(--w, 50%);
+    height:.4rem;
+    border-radius:99px;
+    background:rgba(255,255,255,.28);
+    text-decoration:none;
+  }
+  .art-cards b u:first-child{ height:.7rem; background:#fff; }
+  .art-list{ display:flex; flex-direction:column; flex:1; justify-content:space-between; }
+  .art-list p{
+    margin:0;
+    display:flex;
+    align-items:center;
+    gap:.8rem;
+    padding-bottom:.55rem;
+    border-bottom:1px solid var(--grey-line);
+  }
+  .art-list s{ width:.55rem; height:.55rem; border-radius:50%; background:var(--accent); flex:none; }
+  .art-list p:nth-child(2) s{ background:#fff; }
+  .art-list p:nth-child(3) s{ background:var(--grey-2); }
+  .art-list u{ flex:none; }
+  .art-list em{
+    margin-left:auto;
+    font-style:normal;
+    font-size:.6rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--grey-1);
+  }
+
+  @media (max-width:900px){
+    .proj-body-inner{ grid-template-columns:1fr; gap:2.4rem; padding:.25rem 1.25rem 3rem 1.25rem; }
+    .proj-shot{ margin-right:1.1rem; }
+    .proj-head{ grid-template-columns:3rem minmax(0,1fr) 2.8rem; }
+    .proj-kind{ display:none; }
+    .proj-kind-inline{ display:block; }
+    .proj-intro{ margin-left:0; }
+  }
+  @media (max-width:560px){
+    .proj-list{ margin-top:2.5rem; }
+    .proj-head{ grid-template-columns:2.4rem minmax(0,1fr) 2.4rem; padding:1.25rem .25rem; gap:.5rem; }
+    .proj-toggle{ width:2.4rem; height:2.4rem; }
+    .proj-body-inner{ padding-left:.25rem; padding-right:.25rem; }
+    .proj-links .btn-primary{ flex:1 1 100%; justify-content:center; }
+    #projects{ padding-bottom:5rem; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .proj-body, .proj-body-inner, .proj-row::before, .menu-list a{ transition-duration:.01s !important; transition-delay:0s !important; }
+  }
+
+</style>
 </head>
 <body>
 
@@ -1528,7 +1890,7 @@
   <div class="wrap">
     <div class="brand">
       Dony Silva
-      <span class="status-pill"><span class="status-dot"></span>Available</span>
+      <span class="status-pill"><span class="status-dot"></span>Disponível</span>
     </div>
     <button class="menu-btn" type="button" aria-label="Abrir menu" aria-controls="sideMenu" aria-expanded="false">
       <span class="menu-label">Menu</span>
@@ -1538,12 +1900,24 @@
 </header>
 
 <button class="menu-scrim" type="button" tabindex="-1" aria-label="Fechar menu"></button>
-<aside class="side-menu" id="sideMenu" aria-hidden="true"></aside>
+<aside class="side-menu" id="sideMenu" aria-hidden="true" aria-label="Menu principal">
+  <button class="menu-close" type="button" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <nav class="menu-nav">
+    <ul class="menu-list">
+      <li><a href="#home" data-section="home">Home</a></li>
+      <li><a href="#about" data-section="about">Sobre mim</a></li>
+      <li><a href="#skills" data-section="skills">Skills</a></li>
+      <li><a href="#services" data-section="services">Serviços</a></li>
+      <li><a href="#projects" data-section="projects">Projetos</a></li>
+      <li><a href="#contact" data-section="contact">Contato</a></li>
+    </ul>
+  </nav>
+</aside>
 
 <main>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="home">
     <div class="wrap">
       <div class="hero-photo-stage" aria-hidden="true">
         <img class="hero-portrait" src="assets/hero-portrait.png" alt="" loading="eager">
@@ -1552,30 +1926,30 @@
 
       <div class="hero-title-row">
         <h1 class="hero-name">Dony Silva</h1>
-        <span class="hero-role">Full-Stack Developer</span>
+        <span class="hero-role">Desenvolvedor Full-Stack</span>
       </div>
 
       <div class="hero-meta">
         <div class="stat">
-          <div class="stat-num">3 years</div>
-          <p class="stat-desc">Hey are looking for an website to build your digital presence</p>
+          <div class="stat-num">3 anos</div>
+          <p class="stat-desc">Construindo para a web, do curso técnico a projetos reais.</p>
         </div>
         <div class="stat">
-          <div class="stat-num">50+ Websites</div>
-          <p class="stat-desc">Hey are looking for an website to build your digital presence</p>
+          <div class="stat-num">50+ Sites</div>
+          <p class="stat-desc">Sites, painéis e sistemas pensados para a sua presença digital.</p>
         </div>
         <div class="hero-cta-col">
           <button class="btn-primary talk-btn" type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
             <span class="arrow-circle">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </span>
-            <span class="btn-label">Let's Talk</span>
+            <span class="btn-label">Vamos conversar</span>
           </button>
           <div class="social-row">
-            <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.67 0-1.25.44-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a10.9 10.9 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.4-2.7 5.37-5.27 5.66.42.36.78 1.07.78 2.15 0 1.56-.01 2.81-.01 3.19 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg></a>
-            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-.98 1.83-2.02 3.77-2.02 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.4-2.11 2.9V21h-4V9Z"/></svg></a>
-            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-            <a href="#" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6.5l9 6 9-6"/></svg></a>
+            <a href="#" data-social="github" aria-label="GitHub" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.67 0-1.25.44-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a10.9 10.9 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.4-2.7 5.37-5.27 5.66.42.36.78 1.07.78 2.15 0 1.56-.01 2.81-.01 3.19 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg></a>
+            <a href="#" data-social="linkedin" aria-label="LinkedIn" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-.98 1.83-2.02 3.77-2.02 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.4-2.11 2.9V21h-4V9Z"/></svg></a>
+            <a href="#" data-social="instagram" aria-label="Instagram" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+            <a href="mailto:donysilvaaquino@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6.5l9 6 9-6"/></svg></a>
           </div>
         </div>
       </div>
@@ -1587,14 +1961,14 @@
     <div class="wrap">
       <div class="title-block">
         <span class="panel" style="left:0; width:78%; top:8%; height:56%; transform:none;"></span>
-        <h2 class="section-title" style="margin-left:20%; margin-top:2.4rem;">About Me</h2>
+        <h2 class="section-title" style="margin-left:20%; margin-top:2.4rem;">Sobre Mim</h2>
       </div>
       <div class="about-grid">
         <p class="about-text">
-          Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence
+          Sou o Dony, desenvolvedor full-stack. Cursando Técnico em Informática para Internet na ETEC Parque Belém, crio sites, dashboards e sistemas completos — do layout no navegador até a API e o banco de dados — com HTML, CSS, JavaScript, React, PHP, Node.js e MySQL. Em 2027 começo o Bacharelado em Engenharia de Software na FIAP. Meu foco é entregar projetos que funcionem de verdade e tenham uma identidade visual própria.
         </p>
         <div>
-          <button class="btn-primary" type="button">Download CV</button>
+          <a class="btn-primary" id="cvBtn" href="assets/curriculo-dony-silva.pdf" download style="display:none">Baixar CV</a>
         </div>
       </div>
     </div>
@@ -1605,22 +1979,22 @@
     <div class="wrap">
       <div class="title-block" id="eduTitleBlock">
         <span class="panel" id="eduPanel" style="right:0;"></span>
-        <h2 class="section-title" id="eduTitle" style="font-size:clamp(2.2rem, 5.5vw, 4rem);">Educatio<span id="eduLastLetter">n</span></h2>
+        <h2 class="section-title" id="eduTitle" style="font-size:clamp(2.2rem, 5.5vw, 4rem);">Educaçã<span id="eduLastLetter">o</span></h2>
       </div>
       <div class="edu-list">
         <div class="edu-row">
           <div>
-            <div class="edu-title">Computing Technician</div>
+            <div class="edu-title">Técnico em Informática para Internet</div>
             <div class="edu-sub">ETEC Parque Belém</div>
           </div>
-          <div class="edu-date">Jan 2024 - Present</div>
+          <div class="edu-date">Fev 2024 — Dez 2026</div>
         </div>
         <div class="edu-row">
           <div>
-            <div class="edu-title">Computing Technician</div>
-            <div class="edu-sub">ETEC Parque Belém</div>
+            <div class="edu-title">Bacharelado em Engenharia de Software</div>
+            <div class="edu-sub">FIAP</div>
           </div>
-          <div class="edu-date">Jan 2024 - Present</div>
+          <div class="edu-date">Fev 2027 — Dez 2030</div>
         </div>
       </div>
     </div>
@@ -1633,7 +2007,7 @@
         <span class="panel" style="left:0%; width:70%; top:8%; height:56%; transform:none;"></span>
         <h2 class="section-title" style="display:block; width:70%; text-align:center;">Skills</h2>
       </div>
-      <p class="skills-desc">Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence</p>
+      <p class="skills-desc">As tecnologias que uso no dia a dia para construir interfaces, APIs e bancos de dados.</p>
 
       <div class="orbit-wrap" id="orbitWrap">
         <div class="orbit-ring outer">
@@ -1652,38 +2026,199 @@
     <div class="wrap late-wrap">
       <div class="need-heading-stage">
         <span class="composition-panel" aria-hidden="true"></span>
-        <h2 class="need-heading">All That You Need</h2>
-        <p class="need-desc">Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence Hey are looking for an</p>
+        <h2 class="need-heading">Serviços</h2>
+        <p class="need-desc">Do site ao sistema completo: soluções sob medida para apresentar, organizar e fazer crescer o seu negócio.</p>
       </div>
       <div class="need-list">
         <div class="need-row" tabindex="0">
           <div class="need-title">Websites</div>
-          <div class="need-copy-reveal"><div><p class="need-copy">Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence</p></div></div>
+          <div class="need-copy-reveal"><div><p class="need-copy">Landing pages, portfólios e sites de divulgação rápidos, responsivos e feitos para apresentar o seu negócio.</p></div></div>
         </div>
         <div class="need-row" tabindex="0">
           <div class="need-title">Dashboards</div>
-          <div class="need-copy-reveal"><div><p class="need-copy">Clear, responsive dashboards that turn complex data into fast, confident decisions.</p></div></div>
+          <div class="need-copy-reveal"><div><p class="need-copy">Painéis para controle de estoque, lucros e indicadores que transformam números em decisões.</p></div></div>
         </div>
         <div class="need-row" tabindex="0">
-          <div class="need-title">Systems</div>
-          <div class="need-copy-reveal"><div><p class="need-copy">Reliable systems designed around your workflow, with scalable structure and intuitive use.</p></div></div>
+          <div class="need-title">Sistemas</div>
+          <div class="need-copy-reveal"><div><p class="need-copy">Sistemas sob medida para a rotina do seu negócio: caixa, empréstimo de livros, livraria, padaria e muito mais.</p></div></div>
         </div>
         <div class="need-row" tabindex="0">
-          <div class="need-title">Websites</div>
-          <div class="need-copy-reveal"><div><p class="need-copy">Distinct digital experiences focused on performance, accessibility and memorable interaction.</p></div></div>
+          <div class="need-title">Design</div>
+          <div class="need-copy-reveal"><div><p class="need-copy">Criação de marca e identidade visual: logo, paleta e tipografia que dão personalidade ao que você faz.</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MY PROJECTS (title only — content intentionally withheld) -->
+  <!-- MY PROJECTS -->
   <section id="projects" class="reveal">
     <div class="wrap late-wrap">
       <div class="projects-heading-stage">
         <span class="composition-panel" aria-hidden="true"></span>
-        <h2 class="projects-heading">My Projects</h2>
+        <h2 class="projects-heading">Meus Projetos</h2>
       </div>
-      <div class="projects-empty-space" aria-hidden="true"></div>
+      <p class="proj-intro">Uma seleção do que já construí: cada projeto nasceu de um problema real e ganhou identidade visual própria. Clique para ver os detalhes.</p>
+      <ol class="proj-list" id="projList">
+      <li class="proj-row is-open">
+        <button class="proj-head" type="button" aria-expanded="true" aria-controls="proj-oio">
+          <span class="proj-num">01</span>
+          <span class="proj-name">OIO</span>
+          <span class="proj-kind">TCC · Site do produto</span>
+          <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="proj-body" id="proj-oio" role="region" aria-label="OIO">
+          <div class="proj-clip">
+            <div class="proj-body-inner">
+              <div class="proj-info">
+                <span class="proj-kind-inline">TCC · Site do produto</span>
+                <p class="proj-desc">Site do meu TCC: o OIO, um óculos sensorial de auxílio a pessoas com deficiência visual. Apresenta o produto, as funcionalidades e os dados do projeto em uma interface pensada para ser acessível.</p>
+                <ul class="proj-tags" aria-label="Tecnologias"><li>React</li><li>React Router</li><li>Vite</li></ul>
+                <div class="proj-links"><a class="btn-primary proj-btn" href="https://oiosensorial.vercel.app" target="_blank" rel="noopener">Ver online <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a><a class="btn-primary proj-btn" data-repo="oio" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
+              </div>
+              <figure class="proj-shot">
+              <div class="proj-frame">
+                <div class="proj-frame-bar"><i></i><i></i><i></i><span>oiosensorial.vercel.app</span></div>
+                <img src="assets/projects/oio.jpg" alt="Página inicial do site do OIO" loading="lazy" width="1200" height="750">
+              </div>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="proj-row">
+        <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-nutricionista">
+          <span class="proj-num">02</span>
+          <span class="proj-name">Nutricionista Danielle</span>
+          <span class="proj-kind">Landing page</span>
+          <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="proj-body" id="proj-nutricionista" role="region" aria-label="Nutricionista Danielle">
+          <div class="proj-clip">
+            <div class="proj-body-inner">
+              <div class="proj-info">
+                <span class="proj-kind-inline">Landing page</span>
+                <p class="proj-desc">Site de divulgação para uma nutricionista: apresenta a profissional, os locais de atendimento, depoimentos e dicas, com agendamento de consulta direto pelo WhatsApp.</p>
+                <ul class="proj-tags" aria-label="Tecnologias"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+                <div class="proj-links"><a class="btn-primary proj-btn" href="https://nutricionista-danielle.vercel.app" target="_blank" rel="noopener">Ver online <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a><a class="btn-primary proj-btn" data-repo="nutricionista" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
+              </div>
+              <figure class="proj-shot">
+              <div class="proj-frame">
+                <div class="proj-frame-bar"><i></i><i></i><i></i><span>nutricionista-danielle.vercel.app</span></div>
+                <img src="assets/projects/nutricionista.jpg" alt="Página inicial do site da nutricionista Danielle" loading="lazy" width="1200" height="750">
+              </div>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="proj-row">
+        <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-bear-burger">
+          <span class="proj-num">03</span>
+          <span class="proj-name">The Bear Burger</span>
+          <span class="proj-kind">Landing page + cardápio</span>
+          <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="proj-body" id="proj-bear-burger" role="region" aria-label="The Bear Burger">
+          <div class="proj-clip">
+            <div class="proj-body-inner">
+              <div class="proj-info">
+                <span class="proj-kind-inline">Landing page + cardápio</span>
+                <p class="proj-desc">Landing page para uma hamburgueria de São Paulo, com cardápio, carrinho de pedido, como chegar e pedido via WhatsApp.</p>
+                <ul class="proj-tags" aria-label="Tecnologias"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+                <div class="proj-links"><a class="btn-primary proj-btn" href="https://site-bear-burger.vercel.app" target="_blank" rel="noopener">Ver online <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a><a class="btn-primary proj-btn" data-repo="bear-burger" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
+              </div>
+              <figure class="proj-shot">
+              <div class="proj-frame">
+                <div class="proj-frame-bar"><i></i><i></i><i></i><span>site-bear-burger.vercel.app</span></div>
+                <img src="assets/projects/bear-burger.jpg" alt="Página inicial do site The Bear Burger" loading="lazy" width="1200" height="750">
+              </div>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="proj-row">
+        <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-schoolify">
+          <span class="proj-num">04</span>
+          <span class="proj-name">Schoolify</span>
+          <span class="proj-kind">Plataforma de avaliações</span>
+          <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="proj-body" id="proj-schoolify" role="region" aria-label="Schoolify">
+          <div class="proj-clip">
+            <div class="proj-body-inner">
+              <div class="proj-info">
+                <span class="proj-kind-inline">Plataforma de avaliações</span>
+                <p class="proj-desc">Sistema escolar para aplicar provas online. O professor cria avaliações e cadastra alunos; o aluno responde com tempo limitado e recebe correção automática, com bloqueio de segunda tentativa e registro de eventos suspeitos.</p>
+                <ul class="proj-tags" aria-label="Tecnologias"><li>React</li><li>Vite</li><li>PHP</li><li>MySQL</li></ul>
+                <div class="proj-links"><a class="btn-primary proj-btn" href="https://schoolify.infinityfreeapp.com/" target="_blank" rel="noopener">Ver online <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a><a class="btn-primary proj-btn" data-repo="schoolify" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
+              </div>
+              <figure class="proj-shot">
+              <div class="proj-frame">
+                <div class="proj-frame-bar"><i></i><i></i><i></i><span>schoolify.infinityfreeapp.com</span></div>
+                <img src="assets/projects/schoolify.jpg" alt="Tela de login do Schoolify" loading="lazy" width="1200" height="750">
+              </div>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="proj-row">
+        <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-kitab">
+          <span class="proj-num">05</span>
+          <span class="proj-name">Kitab</span>
+          <span class="proj-kind">Sistema de livraria</span>
+          <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="proj-body" id="proj-kitab" role="region" aria-label="Kitab">
+          <div class="proj-clip">
+            <div class="proj-body-inner">
+              <div class="proj-info">
+                <span class="proj-kind-inline">Sistema de livraria</span>
+                <p class="proj-desc">Livraria com reserva online e retirada na loja: o cliente monta a seleção de livros e reserva sem pagar nada, retirando com um código. Do outro lado, um painel para a equipe controlar estoque, empréstimos com multa por atraso e o caixa de reservas.</p>
+                <ul class="proj-tags" aria-label="Tecnologias"><li>PHP 8</li><li>React</li><li>Vite</li><li>MySQL</li></ul>
+                <div class="proj-links"><a class="btn-primary proj-btn" data-repo="kitab" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
+              </div>
+              <figure class="proj-shot">
+              <div class="proj-frame">
+                <div class="proj-frame-bar"><i></i><i></i><i></i><span>kitab / loja</span></div>
+                <img src="assets/projects/kitab.jpg" alt="Página inicial da loja Kitab" loading="lazy" width="1200" height="750">
+              </div>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="proj-row">
+        <button class="proj-head" type="button" aria-expanded="false" aria-controls="proj-estoque">
+          <span class="proj-num">06</span>
+          <span class="proj-name">Controle de Estoque</span>
+          <span class="proj-kind">Sistema para instituições</span>
+          <span class="proj-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="proj-body" id="proj-estoque" role="region" aria-label="Controle de Estoque">
+          <div class="proj-clip">
+            <div class="proj-body-inner">
+              <div class="proj-info">
+                <span class="proj-kind-inline">Sistema para instituições</span>
+                <p class="proj-desc">Sistema de controle de estoque de cestas básicas voltado para igrejas e instituições de assistência social, feito para praticar Express.js e MongoDB com arquitetura MVC.</p>
+                <ul class="proj-tags" aria-label="Tecnologias"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>EJS</li></ul>
+                <div class="proj-links"><a class="btn-primary proj-btn" data-repo="estoque" href="#" target="_blank" rel="noopener" hidden>Ver código <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a></div>
+              </div>
+              <figure class="proj-shot">
+              <div class="proj-frame">
+                <div class="proj-frame-bar"><i></i><i></i><i></i><span>localhost:3000</span></div>
+                <div class="proj-art" role="img" aria-label="Ilustração de uma tela de controle de estoque: indicadores no topo e lista de itens">
+                  <div class="art-cards"><b><u style="--w:62%"></u></b><b><u style="--w:38%"></u></b><b><u style="--w:80%"></u></b></div>
+                  <div class="art-list"><p><s></s><u style="--w:46%"></u><em>Em estoque</em></p><p><s></s><u style="--w:58%"></u><em>Baixo</em></p><p><s></s><u style="--w:34%"></u><em>Em estoque</em></p><p><s></s><u style="--w:52%"></u><em>Crítico</em></p></div>
+                </div>
+              </div>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </li>
+      </ol>
     </div>
   </section>
 
@@ -1692,19 +2227,19 @@
     <div class="wrap late-wrap">
       <div class="contact-heading-stage">
         <span class="composition-panel" aria-hidden="true"></span>
-        <h2 class="contact-title"><span>Contact</span> <span>Me</span></h2>
-        <p class="contact-intro">Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence Hey are looking for an website to build your digital presence Hey are looking for an</p>
+        <h2 class="contact-title"><span>Fale</span> <span>Comigo</span></h2>
+        <p class="contact-intro">Tem um projeto em mente? Envie uma mensagem pelo formulário ou escreva direto para <a class="contact-mail" href="mailto:donysilvaaquino@gmail.com">donysilvaaquino@gmail.com</a> e eu respondo o quanto antes.</p>
       </div>
 
       <div class="contact-grid">
         <div class="contact-form-col">
           <form id="contactForm" novalidate>
             <div class="field">
-              <label for="fname">Name</label>
+              <label for="fname">Nome</label>
               <input id="fname" name="name" type="text" autocomplete="name" required>
             </div>
             <div class="field">
-              <label for="femail">Email</label>
+              <label for="femail">E-mail</label>
               <input id="femail" name="email" type="email" autocomplete="email" required>
             </div>
             <div class="field">
@@ -1719,13 +2254,13 @@
               <label for="fmsg">Mensagem</label>
               <textarea id="fmsg" name="mensagem" rows="3" required></textarea>
             </div>
-            <button class="btn-primary btn-block" type="submit">Submit</button>
+            <button class="btn-primary btn-block" type="submit">Enviar</button>
           </form>
           <div class="social-row" style="margin-top:0.5rem; justify-content:center; gap:0.9rem;">
-            <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.67 0-1.25.44-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a10.9 10.9 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.4-2.7 5.37-5.27 5.66.42.36.78 1.07.78 2.15 0 1.56-.01 2.81-.01 3.19 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg></a>
-            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-.98 1.83-2.02 3.77-2.02 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.4-2.11 2.9V21h-4V9Z"/></svg></a>
-            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-            <a href="#" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6.5l9 6 9-6"/></svg></a>
+            <a href="#" data-social="github" aria-label="GitHub" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.67 0-1.25.44-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a10.9 10.9 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.4-2.7 5.37-5.27 5.66.42.36.78 1.07.78 2.15 0 1.56-.01 2.81-.01 3.19 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg></a>
+            <a href="#" data-social="linkedin" aria-label="LinkedIn" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-.98 1.83-2.02 3.77-2.02 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.4-2.11 2.9V21h-4V9Z"/></svg></a>
+            <a href="#" data-social="instagram" aria-label="Instagram" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+            <a href="mailto:donysilvaaquino@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6.5l9 6 9-6"/></svg></a>
           </div>
         </div>
 
@@ -1741,6 +2276,25 @@
   </div>
 </footer>
 
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — preencha com os seus links.
+   Ícones/botões sem link preenchido ficam escondidos.
+   ============================================================ */
+window.PORTFOLIO_CONFIG = {
+  github:    'https://github.com/donysvaquino',
+  linkedin:  'https://www.linkedin.com/in/donyaquino',
+  instagram: 'https://instagram.com/donyaquino',
+  repos: {         // link do repositório de cada projeto (vazio = botão escondido)
+    oio:           'https://github.com/donysvaquino/oio',
+    nutricionista: 'https://github.com/donysvaquino/nutricionista-danielle',
+    'bear-burger': 'https://github.com/donysvaquino/site-bear-burger',
+    schoolify:     '',
+    kitab:         '',
+    estoque:       'https://github.com/donysvaquino/controle-de-estoque-de-cestas-basicas'
+  }
+};
+</script>
 <script>
 (function(){
   // ---------- fit hero name to full content width ----------
@@ -1789,20 +2343,20 @@
 (function(){
   // ---------- skill data ----------
   var innerSkills = [
-    { name:'Tailwind CSS', icon:'~' },
-    { name:'React', icon:'⚛' },
-    { name:'MySQL', icon:'DB' }
+    { name:'Tailwind CSS', file:'tailwindcss' },
+    { name:'React', file:'react' },
+    { name:'MySQL', file:'mysql' }
   ];
   var outerSkills = [
-    { name:'CSS3', icon:'C3' },
-    { name:'TypeScript', icon:'TS' },
-    { name:'HTML5', icon:'H5' },
-    { name:'PHP', icon:'php' },
-    { name:'Webpack', icon:'W' },
-    { name:'Node.js', icon:'JS' },
-    { name:'Babel', icon:'B' },
-    { name:'JavaScript', icon:'JS' },
-    { name:'Express', icon:'ex' }
+    { name:'CSS3', file:'css3' },
+    { name:'TypeScript', file:'typescript' },
+    { name:'HTML5', file:'html5' },
+    { name:'PHP', file:'php' },
+    { name:'Webpack', file:'webpack' },
+    { name:'Node.js', file:'nodejs' },
+    { name:'Babel', file:'babel' },
+    { name:'JavaScript', file:'javascript' },
+    { name:'Express', file:'express' }
   ];
 
   function buildRing(holderId, skills, radiusPercent){
@@ -1819,7 +2373,7 @@
       node.style.transform = 'translate(-50%,-50%)';
       node.setAttribute('tabindex','0');
       node.setAttribute('aria-label', skill.name);
-      node.innerHTML = '<span class="orbit-node-orient"><span class="orbit-node-face"><span aria-hidden="true">' + skill.icon + '</span><span class="tip">' + skill.name + '</span></span></span>';
+      node.innerHTML = '<span class="orbit-node-orient"><span class="orbit-node-face"><img src="assets/icons' + '/' + skill.file + '.svg" alt="" width="64" height="64" draggable="false" aria-hidden="true"><span class="tip">' + skill.name + '</span></span></span>';
       holder.appendChild(node);
     });
   }
@@ -1843,30 +2397,110 @@
     revealEls.forEach(function(el){ el.classList.add('is-visible'); });
   }
 
-  // ---------- empty side menu ----------
+  // ---------- side menu ----------
   var menuButton = document.querySelector('.menu-btn');
   var sideMenu = document.getElementById('sideMenu');
   var menuScrim = document.querySelector('.menu-scrim');
+  var menuClose = sideMenu.querySelector('.menu-close');
+  var menuLinks = Array.prototype.slice.call(sideMenu.querySelectorAll('.menu-list a'));
 
   function setMenu(open){
     menuButton.classList.toggle('is-open', open);
     sideMenu.classList.toggle('is-open', open);
     menuScrim.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
     sideMenu.setAttribute('aria-hidden', String(!open));
+    if(open){ setTimeout(function(){ menuClose.focus({preventScroll:true}); }, 60); }
   }
+  function menuIsOpen(){ return sideMenu.classList.contains('is-open'); }
 
-  menuButton.addEventListener('click', function(){
-    setMenu(!menuButton.classList.contains('is-open'));
-  });
+  menuButton.addEventListener('click', function(){ setMenu(!menuIsOpen()); });
+  menuClose.addEventListener('click', function(){ setMenu(false); menuButton.focus({preventScroll:true}); });
   menuScrim.addEventListener('click', function(){ setMenu(false); });
   document.addEventListener('keydown', function(event){
-    if(event.key === 'Escape' && menuButton.classList.contains('is-open')){
+    if(event.key === 'Escape' && menuIsOpen()){
       setMenu(false);
-      menuButton.focus();
+      menuButton.focus({preventScroll:true});
     }
   });
+
+  menuLinks.forEach(function(link){
+    link.addEventListener('click', function(event){
+      event.preventDefault();
+      var id = link.getAttribute('data-section');
+      var target = document.getElementById(id);
+      setMenu(false);
+      if(!target) return;
+      // wait for the panel to start leaving so the scroll lock is released first
+      setTimeout(function(){
+        if(id === 'home'){ window.scrollTo({ top:0, behavior:'smooth' }); }
+        else { target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+      }, 80);
+    });
+  });
+
+  // highlight the section currently on screen
+  var spyIds = menuLinks.map(function(l){ return l.getAttribute('data-section'); });
+  function updateCurrent(){
+    var probe = window.innerHeight * 0.4, current = spyIds[0];
+    spyIds.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.getBoundingClientRect().top <= probe) current = id;
+    });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = spyIds[spyIds.length - 1];
+    menuLinks.forEach(function(l){
+      var on = l.getAttribute('data-section') === current;
+      l.classList.toggle('is-current', on);
+      if(on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current');
+    });
+  }
+  updateCurrent();
+  window.addEventListener('scroll', updateCurrent, { passive:true });
+  window.addEventListener('resize', updateCurrent);
+
+  // ---------- projects accordion ----------
+  var projRows = Array.prototype.slice.call(document.querySelectorAll('.proj-row'));
+  function setProj(row, open){
+    row.classList.toggle('is-open', open);
+    row.querySelector('.proj-head').setAttribute('aria-expanded', String(open));
+  }
+  projRows.forEach(function(row){
+    row.querySelector('.proj-head').addEventListener('click', function(){
+      var willOpen = !row.classList.contains('is-open');
+      projRows.forEach(function(other){ setProj(other, other === row && willOpen); });
+      // as linhas de cima fecham e empurram o conteúdo: mantém a linha clicada à vista
+      if(willOpen){
+        setTimeout(function(){
+          var top = row.getBoundingClientRect().top;
+          if(top < 90 || top > window.innerHeight * 0.6){
+            window.scrollTo({ top: window.scrollY + top - 100, behavior:'smooth' });
+          }
+        }, 120);
+      }
+    });
+  });
+
+  // ---------- links configured in CONFIG (hidden until filled in) ----------
+  var CFG = window.PORTFOLIO_CONFIG || {};
+  document.querySelectorAll('[data-social]').forEach(function(a){
+    var url = CFG[a.getAttribute('data-social')];
+    if(url){ a.href = url; a.hidden = false; }
+  });
+  document.querySelectorAll('[data-repo]').forEach(function(a){
+    var url = (CFG.repos || {})[a.getAttribute('data-repo')];
+    if(url){ a.href = url; a.hidden = false; }
+  });
+
+  // ---------- CV button only shows when the PDF exists ----------
+  var cvBtn = document.getElementById('cvBtn');
+  if(cvBtn && window.fetch){
+    fetch(cvBtn.getAttribute('href'), { method:'HEAD' }).then(function(r){
+      var type = r.headers.get('content-type') || '';
+      if(r.ok && type.indexOf('pdf') !== -1) cvBtn.style.display = '';
+    }).catch(function(){});
+  }
 
   // ---------- service item disclosure ----------
   var needRows = Array.prototype.slice.call(document.querySelectorAll('.need-row'));
@@ -1916,14 +2550,29 @@
     });
   });
 
-  // ---------- contact form (no backend — demo only) ----------
+  // ---------- contact form: opens the e-mail app with the message filled in ----------
   var form = document.getElementById('contactForm');
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var btn = form.querySelector('button[type="submit"]');
     var original = btn.textContent;
-    btn.textContent = 'Sent';
-    setTimeout(function(){ btn.textContent = original; form.reset(); }, 1800);
+    var data = new FormData(form);
+    var name = (data.get('name') || '').trim();
+    var email = (data.get('email') || '').trim();
+    var msg = (data.get('mensagem') || '').trim();
+    var missing = [['fname', name], ['femail', email], ['fmsg', msg]].filter(function(p){ return !p[1]; });
+    if(missing.length){
+      document.getElementById(missing[0][0]).focus();
+      btn.textContent = 'Preencha os campos';
+      setTimeout(function(){ btn.textContent = original; }, 1800);
+      return;
+    }
+    var subject = (data.get('assunto') || '').trim() || 'Contato pelo portfólio';
+    var phone = (data.get('telefone') || '').trim();
+    var body = msg + '\n\n— ' + name + '\n' + email + (phone ? '\n' + phone : '');
+    window.location.href = 'mailto:donysilvaaquino@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    btn.textContent = 'Abrindo seu e-mail…';
+    setTimeout(function(){ btn.textContent = original; form.reset(); }, 2200);
   });
 })();
 </script>
